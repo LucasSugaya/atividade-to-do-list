@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #f0f0f0;
+            margin-bottom: 5px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Minha Lista de Tarefas</h1>
+
+    <div id="container">
+        </div>
+
+    <script>
+        // Array para armazenar as tarefas
+        const tarefas = [];
+
+        // Loop para adicionar tarefas
+        while (true) {
+            const novaTarefa = prompt("Digite uma nova tarefa (ou digite 'não' ou 'sair' para finalizar):");
+
+            // Verifica se o usuário quer parar
+            if (novaTarefa === null || novaTarefa.toLowerCase() === 'não' || novaTarefa.toLowerCase() === 'sair') {
+                break;
+            }
+
+            // Adiciona a tarefa ao array
+            tarefas.push(novaTarefa);
+        }
+
+        // Exibe a lista de tarefas no HTML
+        const container = document.getElementById('container');
+        if (tarefas.length > 0) {
+            const ul = document.createElement('ul');
+            
+            // Loop para exibir cada tarefa
+            for (const tarefa of tarefas) {
+                const li = document.createElement('li');
+                li.textContent = tarefa;
+                ul.appendChild(li);
+            }
+            container.appendChild(ul);
+        } else {
+            container.textContent = "Nenhuma tarefa foi adicionada.";
+        }
+
+    </script>
+
+</body>
+</html>
